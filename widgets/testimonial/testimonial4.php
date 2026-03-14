@@ -841,7 +841,7 @@ class FT_Testimonial_4_Widget extends \Elementor\Widget_Base
         $settings = $this->get_settings_for_display();
         ?>
 
-        <div class="grt-testimonial-section-5 fix section-padding">
+        <div class="grt-testimonial-section-5 fix section-padding" data-widget-id="<?php echo esc_attr($this->get_id()); ?>">
             <div class="container">
                 <div class="row g-4">
                     <div class="col-lg-6">
@@ -899,6 +899,69 @@ class FT_Testimonial_4_Widget extends \Elementor\Widget_Base
                 </div>
             </div>
         </div>
+
+        <script>
+        (function($) {
+            'use strict';
+
+            // Same Swiper config as theme main.js - runs in widget so Elementor editor works
+            function initTestimonial4Slider() {
+                var widgetId = '<?php echo esc_js($this->get_id()); ?>';
+                var $section = $('.grt-testimonial-section-5[data-widget-id="' + widgetId + '"]');
+                var $slider = $section.find('.testimonial-slider');
+
+                if ($slider.length > 0 && typeof Swiper !== 'undefined' && !$slider[0].swiper) {
+                    var testimonialSlider = new Swiper($slider[0], {
+                        spaceBetween: 30,
+                        speed: 1300,
+                        loop: true,
+                        centeredSlides: true,
+                        autoplay: {
+                            delay: 2000,
+                            disableOnInteraction: false,
+                        },
+                        navigation: {
+                            nextEl: $section.find('.array-next')[0],
+                            prevEl: $section.find('.array-prev')[0],
+                        },
+                    });
+                }
+            }
+
+            $(document).ready(function() {
+                initTestimonial4Slider();
+            });
+
+            // Elementor editor/preview: init when widget is ready in iframe
+            if (typeof elementorFrontend !== 'undefined') {
+                elementorFrontend.hooks.addAction('frontend/element_ready/ft-testimonial-4.default', function($scope) {
+                    var $slider = $scope.find('.testimonial-slider');
+                    var $nextBtn = $scope.find('.array-next');
+                    var $prevBtn = $scope.find('.array-prev');
+
+                    if ($slider.length > 0 && typeof Swiper !== 'undefined') {
+                        if ($slider[0].swiper) {
+                            $slider[0].swiper.destroy(true, true);
+                        }
+                        var testimonialSlider = new Swiper($slider[0], {
+                            spaceBetween: 30,
+                            speed: 1300,
+                            loop: true,
+                            centeredSlides: true,
+                            autoplay: {
+                                delay: 2000,
+                                disableOnInteraction: false,
+                            },
+                            navigation: {
+                                nextEl: $nextBtn.length > 0 ? $nextBtn[0] : null,
+                                prevEl: $prevBtn.length > 0 ? $prevBtn[0] : null,
+                            },
+                        });
+                    }
+                });
+            }
+        })(jQuery);
+        </script>
 
         <?php
     }

@@ -166,6 +166,29 @@ class FT_Blog_4_Widget extends \Elementor\Widget_Base
             ]
         );
 
+        $this->add_control(
+            'title_word_count',
+            [
+                'label' => esc_html__('Title Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 0,
+                'min' => 0,
+                'description' => esc_html__('Set to 0 to show full title. Set a number to limit title words.', 'ftelements'),
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'description_word_count',
+            [
+                'label' => esc_html__('Description Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 15,
+                'min' => 0,
+                'description' => esc_html__('Set to 0 to show full description. Set a number to limit description words.', 'ftelements'),
+            ]
+        );
+
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -567,6 +590,24 @@ class FT_Blog_4_Widget extends \Elementor\Widget_Base
             ]
         );
 
+        $this->add_responsive_control(
+            'thumb_height',
+            [
+                'label' => esc_html__('Height', 'ftelements'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vh'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .grt-thumb img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover;',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             Group_Control_Css_Filter::get_type(),
             [
@@ -916,10 +957,27 @@ class FT_Blog_4_Widget extends \Elementor\Widget_Base
                                                     </div>
                                                     <div class="grt-content">
                                                         <h3 class="title">
-                                                            <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                                                            <a href="<?php the_permalink(); ?>">
+                                                                <?php 
+                                                                $title = get_the_title();
+                                                                $title_word_count = !empty($settings['title_word_count']) ? intval($settings['title_word_count']) : 0;
+                                                                if ($title_word_count > 0) {
+                                                                    echo wp_trim_words($title, $title_word_count, '...');
+                                                                } else {
+                                                                    echo esc_html($title);
+                                                                }
+                                                                ?>
+                                                            </a>
                                                         </h3>
                                                         <p>
-                                                            <?php echo wp_trim_words(get_the_excerpt(), 15, '...'); ?>
+                                                            <?php 
+                                                            $description_word_count = !empty($settings['description_word_count']) ? intval($settings['description_word_count']) : 15;
+                                                            if ($description_word_count > 0) {
+                                                                echo wp_trim_words(get_the_excerpt(), $description_word_count, '...');
+                                                            } else {
+                                                                echo esc_html(get_the_excerpt());
+                                                            }
+                                                            ?>
                                                         </p>
                                                     </div>
                                                     <div class="tag-items">

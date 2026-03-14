@@ -583,7 +583,7 @@ class FT_Gallery_Widget extends \Elementor\Widget_Base
                         <div class="col-lg-4 col-md-6 col-sm-6 col-6 wow fadeInUp" data-wow-delay="<?php echo esc_attr($delay); ?>">
                             <div class="gallery-card-item">
                                 <div class="gallery-image">
-                                    <a href="<?php echo esc_url($image_url); ?>" class="img-popup">
+                                    <a href="<?php echo esc_url($image_url); ?>" class="img-popup" data-elementor-open-lightbox="no">
                                         <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>">
                                         <div class="icon">
                                             <i class="fa-regular fa-eye"></i>

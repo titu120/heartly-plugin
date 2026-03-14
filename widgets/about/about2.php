@@ -739,7 +739,7 @@ class FT_About_2_Widget extends \Elementor\Widget_Base
                             <div class="grt-about-content">
                                 <div class="grt-section-title mb-0">
                                     <?php if ($settings['sub_title']): ?>
-                                        <span class="grt-sub-title tz-sub-tilte tz-sub-anim tx-subTitle">
+                                        <span class="grt-sub-title color-yellow tz-sub-tilte tz-sub-anim tx-subTitle">
                                             <i class="fa-sharp fa-solid fa-heart"></i>
                                             <?php echo esc_html($settings['sub_title']); ?>
                                         </span>

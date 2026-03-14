@@ -684,7 +684,6 @@ class FT_Project_3_Widget extends \Elementor\Widget_Base
         ?>
 
                 <section class="project-section project-section-4 section-padding fix">
-                    <div class="container">
                         <div class="row g-4">
                             <?php foreach ($items as $index => $item):
                                 $tag_url = !empty($item['tag_link']['url']) ? $item['tag_link']['url'] : '#';
@@ -748,7 +747,6 @@ class FT_Project_3_Widget extends \Elementor\Widget_Base
                                     </ul>
                                 </div>
                         <?php endif; ?>
-                    </div>
                 </section>
 
                 <?php

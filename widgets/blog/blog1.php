@@ -223,6 +223,38 @@ class FT_Blog_1_Widget extends \Elementor\Widget_Base
 
         $this->end_controls_section();
 
+        $this->start_controls_section(
+            'display_section',
+            [
+                'label' => esc_html__('Display', 'ftelements'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'title_word_count',
+            [
+                'label' => esc_html__('Title Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 0,
+                'min' => 0,
+                'description' => esc_html__('Limit post title by words. 0 = no limit.', 'ftelements'),
+            ]
+        );
+
+        $this->add_control(
+            'description_word_count',
+            [
+                'label' => esc_html__('Description Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 20,
+                'min' => 0,
+                'description' => esc_html__('Limit excerpt/description by words. 0 = no limit.', 'ftelements'),
+            ]
+        );
+
+        $this->end_controls_section();
+
         // Section Style
         $this->start_controls_section(
             'section_style',
@@ -432,6 +464,24 @@ class FT_Blog_1_Widget extends \Elementor\Widget_Base
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
                     '{{WRAPPER}} .grt-thumb, {{WRAPPER}} .grt-thumb img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'thumb_height',
+            [
+                'label' => esc_html__('Height', 'ftelements'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vh'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .grt-thumb img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover;',
                 ],
             ]
         );
@@ -823,7 +873,11 @@ class FT_Blog_1_Widget extends \Elementor\Widget_Base
                                                         </div>
                                                         <h3 class="title">
                                                             <a href="<?php the_permalink(); ?>">
-                                                                <?php the_title(); ?>
+                                                                <?php
+                                                                $title_words = isset($settings['title_word_count']) ? (int) $settings['title_word_count'] : 0;
+                                                                $the_title = get_the_title();
+                                                                echo esc_html($title_words > 0 ? wp_trim_words($the_title, $title_words) : $the_title);
+                                                                ?>
                                                             </a>
                                                         </h3>
                                                         <a href="<?php the_permalink(); ?>" class="news-btn">

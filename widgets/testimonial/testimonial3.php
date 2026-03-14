@@ -1060,6 +1060,7 @@ class FT_Testimonial_3_Widget extends \Elementor\Widget_Base
         $settings = $this->get_settings_for_display();
 
         $this->add_render_attribute('wrapper', 'class', 'grt-testimonial-section-4 fix section-padding bg-cover');
+        $this->add_render_attribute('wrapper', 'data-widget-id', $this->get_id());
 
         if (!empty($settings['background_image']['url'])) {
             $this->add_render_attribute('wrapper', 'style', 'background-image: url(' . esc_url($settings['background_image']['url']) . ');');
@@ -1133,6 +1134,129 @@ class FT_Testimonial_3_Widget extends \Elementor\Widget_Base
                     </div>
             </div>
         </section>
+
+        <script>
+        (function($) {
+            'use strict';
+            
+            // Initialize testimonial slider for this widget instance
+            function initTestimonialSlider4Widget() {
+                var widgetId = '<?php echo esc_js($this->get_id()); ?>';
+                var $section = $('.grt-testimonial-section-4[data-widget-id="' + widgetId + '"]');
+                var $slider = $section.find('.testimonial-slider-4');
+                
+                if ($slider.length > 0 && typeof Swiper !== 'undefined' && !$slider[0].swiper) {
+                    // Get settings from data attribute
+                    var settings = {};
+                    try {
+                        var dataSettings = $slider.attr('data-swiper-settings');
+                        if (dataSettings) {
+                            settings = JSON.parse(dataSettings);
+                        }
+                    } catch(e) {
+                        console.error('Error parsing swiper settings:', e);
+                    }
+                    
+                    // Initialize new Swiper instance
+                    var testimonialSlider4 = new Swiper($slider[0], {
+                        spaceBetween: 30,
+                        speed: 1300,
+                        loop: settings.loop !== undefined ? settings.loop : true,
+                        autoplay: settings.autoplay || {
+                            delay: 2000,
+                            disableOnInteraction: false,
+                        },
+                        navigation: {
+                            nextEl: $section.find('.array-next')[0],
+                            prevEl: $section.find('.array-prev')[0],
+                        },
+                        breakpoints: {
+                            1199: {
+                                slidesPerView: 3,
+                            },
+                            991: {
+                                slidesPerView: 2,
+                            },
+                            767: {
+                                slidesPerView: 2,
+                            },
+                            575: {
+                                slidesPerView: 1.4,
+                            },
+                            0: {
+                                slidesPerView: 1,
+                            },
+                        },
+                    });
+                }
+            }
+            
+            // Initialize on document ready (for frontend)
+            $(document).ready(function() {
+                initTestimonialSlider4Widget();
+            });
+            
+            // Initialize for Elementor editor/preview mode
+            if (typeof elementorFrontend !== 'undefined') {
+                elementorFrontend.hooks.addAction('frontend/element_ready/ft-testimonial-3.default', function($scope) {
+                    var $slider = $scope.find('.testimonial-slider-4');
+                    var $nextBtn = $scope.find('.array-next');
+                    var $prevBtn = $scope.find('.array-prev');
+                    
+                    if ($slider.length > 0 && typeof Swiper !== 'undefined') {
+                        // Destroy existing instance if any
+                        if ($slider[0].swiper) {
+                            $slider[0].swiper.destroy(true, true);
+                        }
+                        
+                        // Get settings from data attribute
+                        var settings = {};
+                        try {
+                            var dataSettings = $slider.attr('data-swiper-settings');
+                            if (dataSettings) {
+                                settings = JSON.parse(dataSettings);
+                            }
+                        } catch(e) {
+                            console.error('Error parsing swiper settings:', e);
+                        }
+                        
+                        // Initialize new Swiper instance
+                        var testimonialSlider4 = new Swiper($slider[0], {
+                            spaceBetween: 30,
+                            speed: 1300,
+                            loop: settings.loop !== undefined ? settings.loop : true,
+                            autoplay: settings.autoplay || {
+                                delay: 2000,
+                                disableOnInteraction: false,
+                            },
+                            navigation: {
+                                nextEl: $nextBtn.length > 0 ? $nextBtn[0] : null,
+                                prevEl: $prevBtn.length > 0 ? $prevBtn[0] : null,
+                            },
+                            breakpoints: {
+                                1199: {
+                                    slidesPerView: 3,
+                                },
+                                991: {
+                                    slidesPerView: 2,
+                                },
+                                767: {
+                                    slidesPerView: 2,
+                                },
+                                575: {
+                                    slidesPerView: 1.4,
+                                },
+                                0: {
+                                    slidesPerView: 1,
+                                },
+                            },
+                        });
+                    }
+                });
+            }
+        })(jQuery);
+        </script>
+
                 <?php
     }
 } ?>

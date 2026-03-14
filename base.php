@@ -393,6 +393,10 @@ final class TPelements_Elementor_Extension {
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Blog_4_Widget() );
 		require_once( __DIR__ . '/widgets/blog/blog5.php' );
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Blog_5_Widget() );
+		require_once( __DIR__ . '/widgets/blog/blog6.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Blog_6_Widget() );
+
+
 
 		// Brand Widgets
 		require_once( __DIR__ . '/widgets/brand/brand1.php' );
@@ -507,6 +511,16 @@ final class TPelements_Elementor_Extension {
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Testimonial_5_Widget() );
 		require_once( __DIR__ . '/widgets/testimonial/testimonial6.php' );
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Testimonial_6_Widget() );
+
+
+		// Causes Widgets
+		require_once( __DIR__ . '/widgets/causes/causes1.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Causes_1_Widget() );
+
+		// Volonteer Widgets
+		require_once( __DIR__ . '/widgets/volunter/volunter1.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Volunter_1_Widget() );
+
 		
 		// Register widget				
 		add_action( 'elementor/elements/categories_registered', [$this, 'add_category'] );

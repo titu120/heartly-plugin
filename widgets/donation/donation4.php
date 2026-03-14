@@ -1,6 +1,7 @@
 <?php
 
 use Elementor\Controls_Manager;
+use Elementor\Control_Media;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
@@ -147,6 +148,17 @@ class FT_Donation_4_Widget extends \Elementor\Widget_Base
                     'url'         => '#',
                     'is_external' => false,
                     'nofollow'    => false,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'shape_image',
+            [
+                'label' => esc_html__('Shape Image', 'ftelements'),
+                'type'  => Controls_Manager::MEDIA,
+                'default' => [
+                    'url' => Utils::get_placeholder_image_src(),
                 ],
             ]
         );
@@ -1468,9 +1480,11 @@ class FT_Donation_4_Widget extends \Elementor\Widget_Base
         $donate_nofollow = ! empty( $settings['donate_button_link']['nofollow'] ) ? ' rel="nofollow"' : '';
         ?>
         <section class="grt-donate-section-2 fix section-bg section-padding">
+            <?php if (!empty($settings['shape_image']['url'])): ?>
             <div class="line-1">
-                <img src="assets/img/home-2/shape/line-1.png" alt="img">
+                <img src="<?php echo esc_url($settings['shape_image']['url']); ?>" alt="<?php echo esc_attr(Control_Media::get_image_alt($settings['shape_image'])); ?>">
             </div>
+            <?php endif; ?>
 
             <div class="container">
                 <div class="grt-donate-wrapprt-2">

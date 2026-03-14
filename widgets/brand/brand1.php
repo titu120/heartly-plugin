@@ -494,6 +494,122 @@ class FT_Brand_1_Widget extends \Elementor\Widget_Base
                 </div>
             <?php endif; ?>
         </div>
+
+        <script>
+        (function($) {
+            'use strict';
+            
+            // Initialize brand slider for this widget instance
+            function initBrandSliderWidget() {
+                var $slider = $('.brand-slider');
+                
+                if ($slider.length > 0 && typeof Swiper !== 'undefined') {
+                    // Destroy existing instance if any
+                    $slider.each(function() {
+                        if (this.swiper) {
+                            this.swiper.destroy(true, true);
+                        }
+                    });
+                    
+                    // Initialize new Swiper instance
+                    var brandSlider = new Swiper(".brand-slider", {
+                        spaceBetween: 30,
+                        speed: 1300,
+                        loop: true,
+                        autoplay: {
+                            delay: 2000,
+                            disableOnInteraction: false,
+                        },
+                        navigation: {
+                            nextEl: ".array-next",
+                            prevEl: ".array-prev",
+                        },
+                        breakpoints: {
+                            1399: {
+                                slidesPerView: 6,
+                            },
+                            1199: {
+                                slidesPerView: 5.5,
+                            },
+                            991: {
+                                slidesPerView: 4.5,
+                            },
+                            767: {
+                                slidesPerView: 4,
+                            },
+                            575: {
+                                slidesPerView: 3,
+                            },
+                            410: {
+                                slidesPerView: 2,
+                            },
+                            0: {
+                                slidesPerView: 1,
+                            },
+                        },
+                    });
+                }
+            }
+            
+            // Initialize on document ready (for frontend)
+            $(document).ready(function() {
+                initBrandSliderWidget();
+            });
+            
+            // Initialize for Elementor editor/preview mode
+            if (typeof elementorFrontend !== 'undefined') {
+                elementorFrontend.hooks.addAction('frontend/element_ready/ft-brand-1.default', function($scope) {
+                    var $slider = $scope.find('.brand-slider');
+                    
+                    if ($slider.length > 0 && typeof Swiper !== 'undefined') {
+                        // Destroy existing instance if any
+                        if ($slider[0].swiper) {
+                            $slider[0].swiper.destroy(true, true);
+                        }
+                        
+                        // Initialize new Swiper instance
+                        var brandSlider = new Swiper($slider[0], {
+                            spaceBetween: 30,
+                            speed: 1300,
+                            loop: true,
+                            autoplay: {
+                                delay: 2000,
+                                disableOnInteraction: false,
+                            },
+                            navigation: {
+                                nextEl: $scope.find('.array-next').length > 0 ? $scope.find('.array-next')[0] : null,
+                                prevEl: $scope.find('.array-prev').length > 0 ? $scope.find('.array-prev')[0] : null,
+                            },
+                            breakpoints: {
+                                1399: {
+                                    slidesPerView: 6,
+                                },
+                                1199: {
+                                    slidesPerView: 5.5,
+                                },
+                                991: {
+                                    slidesPerView: 4.5,
+                                },
+                                767: {
+                                    slidesPerView: 4,
+                                },
+                                575: {
+                                    slidesPerView: 3,
+                                },
+                                410: {
+                                    slidesPerView: 2,
+                                },
+                                0: {
+                                    slidesPerView: 1,
+                                },
+                            },
+                        });
+                    }
+                });
+            }
+        })(jQuery);
+        </script>
+
         <?php
     }
 } ?>

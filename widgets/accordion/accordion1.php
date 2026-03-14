@@ -722,7 +722,7 @@ class FT_Accordion_1_Widget extends \Elementor\Widget_Base
                             </div>
 
                             <?php if (!empty($settings['accordion_items'])): ?>
-                                <ul class="accordion-box wow fadeInUp list-unstyled" data-wow-delay=".3s">
+                                <ul class="accordion-box wow fadeInUp list-unstyled ms-0" data-wow-delay=".3s">
                                     <?php foreach ($settings['accordion_items'] as $index => $item):
                                         $active_class = ($index === 0) ? 'active-block' : '';
                                         $btn_active_class = ($index === 0) ? 'active' : '';
@@ -732,7 +732,7 @@ class FT_Accordion_1_Widget extends \Elementor\Widget_Base
                                         <li class="accordion block <?php echo esc_attr($active_class); ?>">
                                             <div class="acc-btn <?php echo esc_attr($btn_active_class); ?>">
                                                 <?php echo esc_html($item['item_title']); ?>
-                                                <div class="icon fa-regular fa-plus"></div>
+                                                <div class="icon <?php echo ($index === 0) ? 'fa-solid fa-times' : 'fa-regular fa-plus'; ?>"></div>
                                             </div>
                                             <div class="acc-content <?php echo esc_attr($content_display); ?>"
                                                 style="<?php echo ($index === 0) ? 'display: block;' : ''; ?>">
@@ -761,29 +761,59 @@ class FT_Accordion_1_Widget extends \Elementor\Widget_Base
         </section>
         <script>
             jQuery(document).ready(function ($) {
-                var initAccordion1 = function () {
-                    $(".accordion-box").each(function () {
+                var initAccordion1 = function ($scope) {
+                    // Use scope if provided (Elementor), otherwise use document
+                    var $container = $scope || $(document);
+                    var $accordionBoxes = $container.find(".accordion-box");
+                    
+                    $accordionBoxes.each(function () {
                         var $box = $(this);
-                        $box.find(".acc-btn").off("click").on("click", function () {
-                            var $target = $(this).closest(".accordion");
+                        // Remove any existing handlers to prevent duplicates
+                        $box.find(".acc-btn").off("click.accordion1");
+                        
+                        $box.find(".acc-btn").on("click.accordion1", function (e) {
+                            // Prevent main.js handler from firing
+                            e.stopPropagation();
+                            e.preventDefault();
+                            
+                            var $btn = $(this);
+                            var $target = $btn.closest(".accordion");
+                            var $icon = $btn.find(".icon");
+                            
                             if ($target.hasClass("active-block")) {
+                                // Close this accordion
                                 $target.removeClass("active-block");
-                                $(this).removeClass("active");
+                                $btn.removeClass("active");
                                 $target.find(".acc-content").slideUp(300);
+                                // Change icon from times to plus
+                                $icon.removeClass("fa-solid fa-times").addClass("fa-regular fa-plus");
                             } else {
+                                // Close all others
                                 $box.find(".accordion").removeClass("active-block");
                                 $box.find(".acc-btn").removeClass("active");
                                 $box.find(".acc-content").slideUp(300);
+                                // Change all icons to plus
+                                $box.find(".acc-btn .icon").removeClass("fa-solid fa-times").addClass("fa-regular fa-plus");
+                                
+                                // Open clicked one
                                 $target.addClass("active-block");
-                                $(this).addClass("active");
+                                $btn.addClass("active");
                                 $target.find(".acc-content").slideDown(300);
+                                // Change icon from plus to times
+                                $icon.removeClass("fa-regular fa-plus").addClass("fa-solid fa-times");
                             }
                         });
                     });
                 };
+                
+                // Initialize on document ready (for frontend)
                 initAccordion1();
+                
+                // Initialize for Elementor editor/preview mode
                 if (typeof elementorFrontend !== "undefined") {
-                    elementorFrontend.hooks.addAction("frontend/element_ready/ft-accordion-1.default", initAccordion1);
+                    elementorFrontend.hooks.addAction("frontend/element_ready/ft-accordion-1.default", function($scope) {
+                        initAccordion1($scope);
+                    });
                 }
             });
         </script>

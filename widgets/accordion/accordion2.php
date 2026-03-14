@@ -849,19 +849,24 @@ class FT_Accordion_2_Widget extends \Elementor\Widget_Base
                 var initAccordion2 = function () {
                     $(".accordion-box.style-2").each(function () {
                         var $box = $(this);
-                        $box.find(".acc-btn").off("click").on("click", function () {
-                            var $target = $(this).closest(".accordion");
+                        $box.off("click.accordion2").on("click.accordion2", ".acc-btn", function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            var $btn = $(this);
+                            var $target = $btn.closest(".accordion");
+                            var $content = $target.find(".acc-content");
+                            if ($content.is(":animated")) return;
                             if ($target.hasClass("active-block")) {
                                 $target.removeClass("active-block");
-                                $(this).removeClass("active");
-                                $target.find(".acc-content").slideUp(300);
+                                $btn.removeClass("active");
+                                $content.slideUp(300);
                             } else {
-                                $box.find(".accordion").removeClass("active-block");
-                                $box.find(".acc-btn").removeClass("active");
-                                $box.find(".acc-content").slideUp(300);
+                                $box.find(".accordion").not($target).removeClass("active-block");
+                                $box.find(".acc-btn").not($btn).removeClass("active");
+                                $box.find(".acc-content").not($content).slideUp(300);
                                 $target.addClass("active-block");
-                                $(this).addClass("active");
-                                $target.find(".acc-content").slideDown(300);
+                                $btn.addClass("active");
+                                $content.slideDown(300);
                             }
                         });
                     });

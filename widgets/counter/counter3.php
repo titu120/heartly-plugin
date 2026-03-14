@@ -851,7 +851,7 @@ class FT_Counter_3_Widget extends \Elementor\Widget_Base
                                                 $chunks = array_chunk($settings['counter_list'], 2);
                                                 foreach ($chunks as $chunk):
                                                     ?>
-                                                        <ul>
+                                                        <ul class="m-0">
                                                             <?php foreach ($chunk as $item): ?>
                                                                     <li>
                                                                         <?php if (!empty($item['item_icon']['url'])): ?>

@@ -241,6 +241,38 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
 
         $this->end_controls_section();
 
+        $this->start_controls_section(
+            'display_section',
+            [
+                'label' => esc_html__('Display', 'ftelements'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'title_word_count',
+            [
+                'label' => esc_html__('Title Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 0,
+                'min' => 0,
+                'description' => esc_html__('Limit post title by words. 0 = no limit.', 'ftelements'),
+            ]
+        );
+
+        $this->add_control(
+            'description_word_count',
+            [
+                'label' => esc_html__('Description Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 20,
+                'min' => 0,
+                'description' => esc_html__('Limit excerpt/description by words. 0 = no limit.', 'ftelements'),
+            ]
+        );
+
+        $this->end_controls_section();
+
         // Section Style
         $this->start_controls_section(
             'section_style',
@@ -839,6 +871,24 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
             ]
         );
 
+        $this->add_responsive_control(
+            'thumb_height',
+            [
+                'label' => esc_html__('Height', 'ftelements'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vh'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .thumb img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover;',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             Group_Control_Border::get_type(),
             [
@@ -949,7 +999,10 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                                 <p><?php echo get_the_date('', $post_id); ?></p>
                                                 <h3 class="title">
                                                     <a
-                                                        href="<?php echo get_permalink($post_id); ?>"><?php echo esc_html($post->post_title); ?></a>
+                                                        href="<?php echo get_permalink($post_id); ?>"><?php
+                                                        $title_words = isset($settings['title_word_count']) ? (int) $settings['title_word_count'] : 0;
+                                                        echo esc_html($title_words > 0 ? wp_trim_words($post->post_title, $title_words) : $post->post_title);
+                                                        ?></a>
                                                 </h3>
                                             </div>
                                         </div>
@@ -989,12 +1042,18 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                         <p><?php echo get_the_date('', $post_id); ?></p>
                                         <h3 class="title">
                                             <a
-                                                href="<?php echo get_permalink($post_id); ?>"><?php echo esc_html($post->post_title); ?></a>
+                                                href="<?php echo get_permalink($post_id); ?>"><?php
+                                                $title_words = isset($settings['title_word_count']) ? (int) $settings['title_word_count'] : 0;
+                                                echo esc_html($title_words > 0 ? wp_trim_words($post->post_title, $title_words) : $post->post_title);
+                                                ?></a>
                                         </h3>
                                         <p>
-                                            <?php echo wp_trim_words(get_the_excerpt($post_id), 20); ?>
+                                            <?php
+                                            $desc_words = isset($settings['description_word_count']) ? (int) $settings['description_word_count'] : 20;
+                                            echo $desc_words > 0 ? wp_trim_words(get_the_excerpt($post_id), $desc_words) : esc_html(get_the_excerpt($post_id));
+                                            ?>
                                         </p>
-                                        <ul class="news-bottom">
+                                        <ul class="news-bottom list-unstyled">
                                             <li>
                                                 <?php $author_id = $post->post_author; ?>
                                                 <img src="<?php echo esc_url(get_avatar_url($author_id)); ?>" alt="author">
@@ -1014,7 +1073,7 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
 
                         <!-- Right Column -->
                         <div class="col-xl-4 col-lg-6 wow fadeInUp" data-wow-delay=".7s">
-                            <ul class="grt-news-right-list">
+                            <ul class="grt-news-right-list list-unstyled">
                                 <?php
                                 for ($i = 3; $i < count($posts); $i++) {
                                     $post = $posts[$i];
@@ -1025,7 +1084,10 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                             <p><?php echo get_the_date('', $post_id); ?></p>
                                             <h3 class="news-title">
                                                 <a
-                                                    href="<?php echo get_permalink($post_id); ?>"><?php echo esc_html($post->post_title); ?></a>
+                                                    href="<?php echo get_permalink($post_id); ?>"><?php
+                                                    $title_words = isset($settings['title_word_count']) ? (int) $settings['title_word_count'] : 0;
+                                                    echo esc_html($title_words > 0 ? wp_trim_words($post->post_title, $title_words) : $post->post_title);
+                                                    ?></a>
                                             </h3>
                                         </div>
                                     </li>

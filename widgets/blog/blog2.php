@@ -232,6 +232,38 @@ class FT_Blog_2_Widget extends \Elementor\Widget_Base
 
         $this->end_controls_section();
 
+        $this->start_controls_section(
+            'display_section',
+            [
+                'label' => esc_html__('Display', 'ftelements'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'title_word_count',
+            [
+                'label' => esc_html__('Title Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 0,
+                'min' => 0,
+                'description' => esc_html__('Limit post title by words. 0 = no limit.', 'ftelements'),
+            ]
+        );
+
+        $this->add_control(
+            'description_word_count',
+            [
+                'label' => esc_html__('Description Word Count', 'ftelements'),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 6,
+                'min' => 0,
+                'description' => esc_html__('Limit excerpt/description by words. 0 = no limit.', 'ftelements'),
+            ]
+        );
+
+        $this->end_controls_section();
+
         // Style Settings
         $this->start_controls_section(
             'section_style',
@@ -861,6 +893,24 @@ class FT_Blog_2_Widget extends \Elementor\Widget_Base
             ]
         );
 
+        $this->add_responsive_control(
+            'thumb_height',
+            [
+                'label' => esc_html__('Height', 'ftelements'),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vh'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .grt-thumb img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover;',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             Group_Control_Css_Filter::get_type(),
             [
@@ -976,10 +1026,18 @@ class FT_Blog_2_Widget extends \Elementor\Widget_Base
                                     </div>
                                     <div class="grt-content">
                                         <h3 class="title">
-                                            <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                                            <a href="<?php the_permalink(); ?>"><?php
+                                            $title_words = isset($settings['title_word_count']) ? (int) $settings['title_word_count'] : 0;
+                                            $the_title = get_the_title();
+                                            echo esc_html($title_words > 0 ? wp_trim_words($the_title, $title_words) : $the_title);
+                                            ?></a>
                                         </h3>
                                         <p>
-                                            <?php echo wp_trim_words(get_the_excerpt(), 15); ?>
+                                            <?php
+                                            $desc_words = isset($settings['description_word_count']) ? (int) $settings['description_word_count'] : 6;
+                                            $excerpt = get_the_excerpt();
+                                            echo $desc_words > 0 ? wp_trim_words($excerpt, $desc_words) : esc_html($excerpt);
+                                            ?>
                                         </p>
                                         <a href="<?php the_permalink(); ?>" class="theme-btn">
                                             <?php echo esc_html__('Read more', 'ftelements'); ?>
@@ -1007,6 +1065,90 @@ class FT_Blog_2_Widget extends \Elementor\Widget_Base
 
 
 
+
+        <script>
+        (function($) {
+            'use strict';
+            
+            function trimBlogExcerpts($scope) {
+                var $container = $scope || $(document);
+                $container.find('.grt-news-section-2 .grt-content p').each(function() {
+                    var $this = $(this);
+                    var text = $this.text().trim();
+                    // Skip if already trimmed or empty
+                    if (!text || text.endsWith('...')) {
+                        return;
+                    }
+                    var words = text.split(/\s+/);
+                    if (words.length > 6) {
+                        var trimmed = words.slice(0, 6).join(' ') + '...';
+                        $this.text(trimmed);
+                    }
+                });
+            }
+
+            // Initialize blog slider
+            function initBlogSlider2($scope) {
+                var $section = $scope || $('.grt-news-section-2');
+                var $slider = $section.find('.grt-news-slider, .blog-slider-2');
+                var $nextBtn = $section.find('.array-next');
+                var $prevBtn = $section.find('.array-prev');
+                
+                if ($slider.length > 0 && typeof Swiper !== 'undefined') {
+                    // Destroy existing instance if any
+                    if ($slider[0].swiper) {
+                        $slider[0].swiper.destroy(true, true);
+                    }
+                    
+                    // Initialize new Swiper instance
+                    var blogSlider2 = new Swiper($slider[0], {
+                        spaceBetween: 30,
+                        speed: 1300,
+                        loop: true,
+                        autoplay: {
+                            delay: 3000,
+                            disableOnInteraction: false,
+                        },
+                        navigation: {
+                            nextEl: $nextBtn.length > 0 ? $nextBtn[0] : null,
+                            prevEl: $prevBtn.length > 0 ? $prevBtn[0] : null,
+                        },
+                        breakpoints: {
+                            991: {
+                                slidesPerView: 3,
+                            },
+                            767: {
+                                slidesPerView: 2,
+                            },
+                            575: {
+                                slidesPerView: 1,
+                            },
+                            0: {
+                                slidesPerView: 1,
+                            },
+                        },
+                    });
+                }
+            }
+            
+            // Initialize on document ready (for frontend)
+            $(document).ready(function() {
+                trimBlogExcerpts();
+                initBlogSlider2();
+            });
+            
+            // Initialize for Elementor editor/preview mode
+            if (typeof elementorFrontend !== 'undefined') {
+                elementorFrontend.hooks.addAction('frontend/element_ready/ft-blog-2.default', function($scope) {
+                    trimBlogExcerpts($scope);
+                    setTimeout(function() {
+                        trimBlogExcerpts($scope);
+                        initBlogSlider2($scope);
+                    }, 100);
+                });
+            }
+        })(jQuery);
+        </script>
 
         <?php
     }
