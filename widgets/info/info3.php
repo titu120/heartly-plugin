@@ -514,7 +514,7 @@ class FT_Info_3_Widget extends \Elementor\Widget_Base
                 'name' => 'btn_hover_background',
                 'label' => esc_html__('Background', 'ftelements'),
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .theme-btn:hover',
+                'selector' => '{{WRAPPER}} .theme-btn::before',
             ]
         );
 
@@ -801,9 +801,9 @@ class FT_Info_3_Widget extends \Elementor\Widget_Base
         }
         ?>
 
-                <section class="grt-volunteer-cta-section fix section-padding section-bg">
-                    <div class="container">
-                        <div class="grt-section-title mb-0 text-center">
+        <section class="grt-volunteer-cta-section fix section-padding section-bg">
+            <div class="container">
+                <div class="grt-section-title mb-0 text-center">
                     <?php if (!empty($settings['sub_title'])): ?>
                         <span class="grt-sub-title tz-sub-tilte tz-sub-anim tx-subTitle color-yellow">
                             <?php if (!empty($settings['subtitle_icon']['value'])): ?>
@@ -813,56 +813,57 @@ class FT_Info_3_Widget extends \Elementor\Widget_Base
                         </span>
                     <?php endif; ?>
 
-                            <?php if (!empty($settings['title'])): ?>
-                                    <h2 class="split-title text-white">
-                                        <?php echo wp_kses_post($settings['title']); ?>
+                    <?php if (!empty($settings['title'])): ?>
+                        <h2 class="split-title text-white">
+                            <?php echo wp_kses_post($settings['title']); ?>
+                        </h2>
+                    <?php endif; ?>
+                </div>
+
+                <div class="grt-volunteer-cta-wrapper">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="grt-content">
+                                <?php if (!empty($settings['left_title'])): ?>
+                                    <h2 class="title split-title">
+                                        <?php echo wp_kses_post($settings['left_title']); ?>
                                     </h2>
-                            <?php endif; ?>
+                                <?php endif; ?>
+
+                                <?php if (!empty($settings['description'])): ?>
+                                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                                        <?php echo wp_kses_post($settings['description']); ?>
+                                    </p>
+                                <?php endif; ?>
+
+                                <?php if (!empty($settings['btn_text'])): ?>
+                                    <a <?php $this->print_render_attribute_string('button_arg'); ?>>
+                                        <?php echo esc_html($settings['btn_text']); ?>
+                                        <i class="fa-regular fa-arrow-up-right"></i>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
                         </div>
 
-                        <div class="grt-volunteer-cta-wrapper">
-                            <div class="row">
-                                <div class="col-lg-6">
-                                    <div class="grt-content">
-                                        <?php if (!empty($settings['left_title'])): ?>
-                                                <h2 class="title split-title">
-                                                    <?php echo wp_kses_post($settings['left_title']); ?>
-                                                </h2>
-                                        <?php endif; ?>
-
-                                        <?php if (!empty($settings['description'])): ?>
-                                                <p class="wow fadeInUp" data-wow-delay=".3s">
-                                                    <?php echo wp_kses_post($settings['description']); ?>
-                                                </p>
-                                        <?php endif; ?>
-
-                                        <?php if (!empty($settings['btn_text'])): ?>
-                                                <a <?php $this->print_render_attribute_string('button_arg'); ?>>
-                                                    <?php echo esc_html($settings['btn_text']); ?>
-                                                    <i class="fa-regular fa-arrow-up-right"></i>
-                                                </a>
-                                        <?php endif; ?>
-                                    </div>
+                        <div class="col-lg-6">
+                            <?php if (!empty($settings['image']['url'])): ?>
+                                <div class="grt-thumb fix">
+                                    <img class="img-custom-anim-right" src="<?php echo esc_url($settings['image']['url']); ?>"
+                                        alt="img">
                                 </div>
-
-                                <div class="col-lg-6">
-                                    <?php if (!empty($settings['image']['url'])): ?>
-                                            <div class="grt-thumb fix">
-                                                <img class="img-custom-anim-right" src="<?php echo esc_url($settings['image']['url']); ?>" alt="img">
-                                            </div>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-
-                            <?php if ($settings['shape_display'] == 'yes' && !empty($settings['shape_image']['url'])): ?>
-                                    <div class="vec-line">
-                                        <img src="<?php echo esc_url($settings['shape_image']['url']); ?>" alt="shape">
-                                    </div>
                             <?php endif; ?>
                         </div>
                     </div>
-                </section>
 
-                <?php
+                    <?php if ($settings['shape_display'] == 'yes' && !empty($settings['shape_image']['url'])): ?>
+                        <div class="vec-line">
+                            <img src="<?php echo esc_url($settings['shape_image']['url']); ?>" alt="shape">
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </section>
+
+        <?php
     }
 } ?>

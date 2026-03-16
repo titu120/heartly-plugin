@@ -167,6 +167,19 @@ class FT_Blog_4_Widget extends \Elementor\Widget_Base
         );
 
         $this->add_control(
+            'show_meta',
+            [
+                'label' => esc_html__('Show Meta', 'ftelements'),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Yes', 'ftelements'),
+                'label_off' => esc_html__('No', 'ftelements'),
+                'return_value' => 'yes',
+                'default' => 'yes',
+                'description' => esc_html__('Date, author', 'ftelements'),
+            ]
+        );
+
+        $this->add_control(
             'title_word_count',
             [
                 'label' => esc_html__('Title Word Count', 'ftelements'),
@@ -980,11 +993,13 @@ class FT_Blog_4_Widget extends \Elementor\Widget_Base
                                                             ?>
                                                         </p>
                                                     </div>
+                                                    <?php if (!empty($settings['show_meta']) && $settings['show_meta'] === 'yes') : ?>
                                                     <div class="tag-items">
                                                         <span class="date"><?php echo get_the_date(); ?></span>
                                                         <div class="dotss"></div>
                                                         <span class="date">By <?php echo get_the_author(); ?> </span>
                                                     </div>
+                                                    <?php endif; ?>
                                                 </div>
                                             </div>
                                             <?php

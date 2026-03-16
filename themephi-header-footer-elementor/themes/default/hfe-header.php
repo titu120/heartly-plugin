@@ -10,12 +10,29 @@
 
 <body <?php body_class(); ?>>
 	<?php do_action( 'wp_body_open' ); ?>
-    
+
+            <?php if ( ! empty( $heartly_option['show_preloader'] ) ) : ?>
+                <!-- Preloader Start -->
+                <div class="preloader">
+                    <div class="loader"></div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ( ! empty( $heartly_option['show_top_bottom'] ) ) : ?>
+                <!-- Back To Top Start -->
+                <button id="back-top" class="back-to-top">
+                    <i class="fa-regular fa-arrow-up"></i>
+                </button>
+            <?php endif; ?>
+
+            <?php if ( ! empty( $heartly_option['show_mouse_cursor'] ) ) : ?>
+                <!-- GT MouseCursor Start -->
+                <div class="mouseCursor cursor-outer"></div>
+                <div class="mouseCursor cursor-inner"></div>
+            <?php endif; ?>
+
    <div class="close-button body-close"></div>
   
-    <!--Preloader start here-->
-    <?php get_template_part( 'inc/header/preloader' ); ?>
-    <!--Preloader area end here-->
     
     <?php
         $gap = ''; 
@@ -46,6 +63,8 @@
         </div>
     </header>
     <?php get_template_part( 'inc/breadcrumbs' );  ?>
+            <div id="smooth-wrapper">
+                <div id="smooth-content">
         <?php
             // Use correct page ID: on Blog (Posts page) get_the_ID() is 0, so use page_for_posts
             $page_id = get_the_ID();

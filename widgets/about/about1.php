@@ -396,7 +396,7 @@ class FT_About_1_Widget extends \Elementor\Widget_Base
                 'label' => esc_html__('Background Color', 'ftelements'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .theme-btn:hover' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .theme-btn::before' => 'background-color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -602,56 +602,56 @@ class FT_About_1_Widget extends \Elementor\Widget_Base
         }
         ?>
 
-                <section class="grt-about-section fix scale-up-img section-padding pt-0">
-                    <div class="grt-about-wrapepr">
-                        <?php if ($shape_1): ?>
-                                <div class="about-shape1 bz-gsap-animate-circle">
-                                    <img src="<?php echo esc_url($shape_1); ?>" alt="img">
-                                </div>
-                        <?php endif; ?>
-                        <?php if ($shape_2): ?>
-                                <div class="about-shape2 bz-gsap-animate-circle">
-                                    <img src="<?php echo esc_url($shape_2); ?>" alt="img">
-                                </div>
-                        <?php endif; ?>
-                        <div class="row g-4 align-items-center">
-                            <div class="col-lg-6">
-                                <div class="grt-about-image fix">
-                                    <?php if ($about_image): ?>
-                                            <img data-speed="0.4" class="scale-up" src="<?php echo esc_url($about_image); ?>" alt="img">
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="grt-about-content">
-                                    <div class="grt-section-title mb-0">
-                                        <?php if ($settings['sub_title']): ?>
-                                                <span class="grt-sub-title tz-sub-tilte tz-sub-anim tx-subTitle">
-                                                    <i class="fa-sharp fa-solid fa-heart"></i> <?php echo esc_html($settings['sub_title']); ?>
-                                                </span>
-                                        <?php endif; ?>
-                                        <?php if ($settings['title']): ?>
-                                                <h2 class="split-title">
-                                                    <?php echo wp_kses_post($settings['title']); ?>
-                                                </h2>
-                                        <?php endif; ?>
-                                    </div>
-                                    <?php if ($settings['description']): ?>
-                                            <p class="grt-text wow fadeInUp" data-wow-delay=".3s">
-                                                <?php echo wp_kses_post($settings['description']); ?>
-                                            </p>
-                                    <?php endif; ?>
-                                    <?php if ($settings['button_text']): ?>
-                                            <a <?php echo $this->get_render_attribute_string('button_link'); ?>>
-                                                <?php echo esc_html($settings['button_text']); ?>
-                                                <i class="fa-regular fa-arrow-up-right"></i>
-                                            </a>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
+        <section class="grt-about-section fix scale-up-img section-padding pt-0">
+            <div class="grt-about-wrapepr">
+                <?php if ($shape_1): ?>
+                    <div class="about-shape1 bz-gsap-animate-circle">
+                        <img src="<?php echo esc_url($shape_1); ?>" alt="img">
+                    </div>
+                <?php endif; ?>
+                <?php if ($shape_2): ?>
+                    <div class="about-shape2 bz-gsap-animate-circle">
+                        <img src="<?php echo esc_url($shape_2); ?>" alt="img">
+                    </div>
+                <?php endif; ?>
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="grt-about-image fix">
+                            <?php if ($about_image): ?>
+                                <img data-speed="0.4" class="scale-up" src="<?php echo esc_url($about_image); ?>" alt="img">
+                            <?php endif; ?>
                         </div>
                     </div>
-                </section>
-                <?php
+                    <div class="col-lg-6">
+                        <div class="grt-about-content">
+                            <div class="grt-section-title mb-0">
+                                <?php if ($settings['sub_title']): ?>
+                                    <span class="grt-sub-title tz-sub-tilte tz-sub-anim tx-subTitle">
+                                        <i class="fa-sharp fa-solid fa-heart"></i> <?php echo esc_html($settings['sub_title']); ?>
+                                    </span>
+                                <?php endif; ?>
+                                <?php if ($settings['title']): ?>
+                                    <h2 class="split-title">
+                                        <?php echo wp_kses_post($settings['title']); ?>
+                                    </h2>
+                                <?php endif; ?>
+                            </div>
+                            <?php if ($settings['description']): ?>
+                                <p class="grt-text wow fadeInUp" data-wow-delay=".3s">
+                                    <?php echo wp_kses_post($settings['description']); ?>
+                                </p>
+                            <?php endif; ?>
+                            <?php if ($settings['button_text']): ?>
+                                <a <?php echo $this->get_render_attribute_string('button_link'); ?>>
+                                    <?php echo esc_html($settings['button_text']); ?>
+                                    <i class="fa-regular fa-arrow-up-right"></i>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <?php
     }
 } ?>

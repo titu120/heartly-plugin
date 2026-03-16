@@ -395,6 +395,8 @@ final class TPelements_Elementor_Extension {
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Blog_5_Widget() );
 		require_once( __DIR__ . '/widgets/blog/blog6.php' );
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Blog_6_Widget() );
+		require_once( __DIR__ . '/widgets/blog/blog7.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Blog_7_Widget() );
 
 
 
@@ -497,6 +499,13 @@ final class TPelements_Elementor_Extension {
 		// Team Widget
 		require_once( __DIR__ . '/widgets/team/team1.php' );
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Team_1_Widget() );
+		require_once( __DIR__ . '/widgets/team/info.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Team_Info_Widget() );
+		require_once( __DIR__ . '/widgets/team/skill.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Team_Skill_Widget() );
+		require_once( __DIR__ . '/widgets/team/contact.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Team_Contact_Widget() );
+
 
 		// Testimonial Widgets
 		require_once( __DIR__ . '/widgets/testimonial/testimonial1.php' );
@@ -516,10 +525,60 @@ final class TPelements_Elementor_Extension {
 		// Causes Widgets
 		require_once( __DIR__ . '/widgets/causes/causes1.php' );
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Causes_1_Widget() );
+		require_once( __DIR__ . '/widgets/causes/info.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Causes_Info_Widget() );
 
 		// Volonteer Widgets
 		require_once( __DIR__ . '/widgets/volunter/volunter1.php' );
 		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Volunter_1_Widget() );
+
+		//Img Effect 
+		require_once( __DIR__ . '/widgets/img-effect/img-effect.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Img_Effect_Widget() );
+
+		//Project Info 
+		require_once( __DIR__ . '/widgets/project/info.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Project_Info_Widget() );
+		require_once( __DIR__ . '/widgets/project/info2.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Project_Info_2_Widget() );
+		require_once( __DIR__ . '/widgets/project/info3.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Project_Info_3_Widget() );
+
+		//Button Widgets
+		require_once( __DIR__ . '/widgets/button/button.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Button_Widget() );
+
+		//Search Popup Widgets
+		require_once( __DIR__ . '/widgets/search/search-popup.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Search_Popup_Widget() );
+
+		//Info Widgets
+		require_once( __DIR__ . '/widgets/info/info5.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Info_5_Widget() );
+		require_once( __DIR__ . '/widgets/info/info6.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Info_6_Widget() );
+		require_once( __DIR__ . '/widgets/info/info7.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Info_7_Widget() );
+		require_once( __DIR__ . '/widgets/info/info8.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Info_8_Widget() );
+		require_once( __DIR__ . '/widgets/info/info9.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Info_9_Widget() );
+
+		//Footer Info Widgets 
+		require_once( __DIR__ . '/widgets/footer/info1.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_Info_1_Widget() );
+		require_once( __DIR__ . '/widgets/footer/info2.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_Info_2_Widget() );
+		require_once( __DIR__ . '/widgets/footer/info3.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_Info_3_Widget() );
+		require_once( __DIR__ . '/widgets/footer/info4.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_Info_4_Widget() );
+		require_once( __DIR__ . '/widgets/footer/info5.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_Info_5_Widget() );
+		require_once( __DIR__ . '/widgets/footer/footer2.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_2_Widget() );
+		require_once( __DIR__ . '/widgets/footer/newsletter.php' );
+		\Elementor\Plugin::instance()->widgets_manager->register( new \FT_Footer_Newsletter_Widget() );
 
 		
 		// Register widget				

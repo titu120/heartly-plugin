@@ -570,7 +570,7 @@ class FT_Banner_2_Widget extends \Elementor\Widget_Base
                 'label' => esc_html__('Background Color', 'ftelements'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .theme-btn:hover' => 'background-color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .theme-btn::before' => 'background-color: {{VALUE}} !important;',
                 ],
             ]
         );

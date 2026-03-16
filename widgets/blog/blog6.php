@@ -158,6 +158,57 @@ class FT_Blog_6_Widget extends \Elementor\Widget_Base
 
         $this->end_controls_section();
 
+        $this->start_controls_section(
+            'image_override_section',
+            [
+                'label' => esc_html__('Post Image Overrides', 'ftelements'),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'image_override_note',
+            [
+                'type' => Controls_Manager::RAW_HTML,
+                'raw' => esc_html__('Items map to posts in order (1st item = 1st post). Use Custom Image to override post thumbnail.', 'ftelements'),
+                'content_classes' => 'elementor-descriptor',
+            ]
+        );
+
+        $repeater_img = new Repeater();
+        $repeater_img->add_control(
+            'image_source',
+            [
+                'label' => esc_html__('Image Source', 'ftelements'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'post_thumbnail',
+                'options' => [
+                    'post_thumbnail' => esc_html__('Post Thumbnail', 'ftelements'),
+                    'custom' => esc_html__('Custom Image', 'ftelements'),
+                ],
+            ]
+        );
+        $repeater_img->add_control(
+            'custom_image',
+            [
+                'label' => esc_html__('Custom Image', 'ftelements'),
+                'type' => Controls_Manager::MEDIA,
+                'condition' => ['image_source' => 'custom'],
+            ]
+        );
+
+        $this->add_control(
+            'post_image_overrides',
+            [
+                'label' => esc_html__('Overrides', 'ftelements'),
+                'type' => Controls_Manager::REPEATER,
+                'fields' => $repeater_img->get_controls(),
+                'title_field' => 'Post #{{{ _sortable_id + 1 }}} Override',
+            ]
+        );
+
+        $this->end_controls_section();
+
         // Display / Content Options
         $this->start_controls_section(
             'display_section',
@@ -1054,6 +1105,7 @@ class FT_Blog_6_Widget extends \Elementor\Widget_Base
         $date_format = isset($settings['date_format']) && $settings['date_format'] !== '' ? $settings['date_format'] : null;
         $read_more_text = !empty($settings['read_more_text']) ? $settings['read_more_text'] : 'Read more';
         $meta_sep = isset($settings['meta_separator']) ? $settings['meta_separator'] : '';
+        $overrides = isset($settings['post_image_overrides']) ? $settings['post_image_overrides'] : [];
 
         $has_meta = $show_cat || $show_date || $show_author || $show_comments;
         ?>
@@ -1068,12 +1120,15 @@ class FT_Blog_6_Widget extends \Elementor\Widget_Base
                             $query->the_post();
                             $post_id = get_the_ID();
                             $delay = $delays[$count % 3];
-                            $count++;
 
                             $image_url = get_the_post_thumbnail_url($post_id, 'full');
+                            if (!empty($overrides[$count]['image_source']) && $overrides[$count]['image_source'] === 'custom' && !empty($overrides[$count]['custom_image']['url'])) {
+                                $image_url = $overrides[$count]['custom_image']['url'];
+                            }
                             if (!$image_url) {
                                 $image_url = Utils::get_placeholder_image_src();
                             }
+                            $count++;
 
                             $the_title = get_the_title();
                             if ($title_words > 0) {

@@ -252,6 +252,19 @@ class FT_Blog_3_Widget extends \Elementor\Widget_Base
         );
 
         $this->add_control(
+            'show_meta',
+            [
+                'label' => esc_html__('Show Meta', 'ftelements'),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Yes', 'ftelements'),
+                'label_off' => esc_html__('No', 'ftelements'),
+                'return_value' => 'yes',
+                'default' => 'yes',
+                'description' => esc_html__('Category, date, author', 'ftelements'),
+            ]
+        );
+
+        $this->add_control(
             'title_word_count',
             [
                 'label' => esc_html__('Title Word Count', 'ftelements'),
@@ -741,6 +754,7 @@ class FT_Blog_3_Widget extends \Elementor\Widget_Base
                                                         <?php endif; ?>
                                                     </div>
                                                     <div class="grt-content">
+                                                        <?php if (!empty($settings['show_meta']) && $settings['show_meta'] === 'yes') : ?>
                                                         <div class="tag-items">
                                                             <?php
                                                             $categories = get_the_category();
@@ -755,6 +769,7 @@ class FT_Blog_3_Widget extends \Elementor\Widget_Base
                                                             <div class="dotss"></div>
                                                             <span class="date">By <?php echo get_the_author(); ?> </span>
                                                         </div>
+                                                        <?php endif; ?>
                                                         <h3 class="title">
                                                             <a href="<?php the_permalink(); ?>">
                                                                 <?php

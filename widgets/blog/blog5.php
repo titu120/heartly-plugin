@@ -250,6 +250,19 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
         );
 
         $this->add_control(
+            'show_meta',
+            [
+                'label' => esc_html__('Show Meta', 'ftelements'),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Yes', 'ftelements'),
+                'label_off' => esc_html__('No', 'ftelements'),
+                'return_value' => 'yes',
+                'default' => 'yes',
+                'description' => esc_html__('Date, author, comments', 'ftelements'),
+            ]
+        );
+
+        $this->add_control(
             'title_word_count',
             [
                 'label' => esc_html__('Title Word Count', 'ftelements'),
@@ -996,7 +1009,7 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                                 <?php endif; ?>
                                             </div>
                                             <div class="content">
-                                                <p><?php echo get_the_date('', $post_id); ?></p>
+                                                <?php if (!empty($settings['show_meta']) && $settings['show_meta'] === 'yes') : ?><p><?php echo get_the_date('', $post_id); ?></p><?php endif; ?>
                                                 <h3 class="title">
                                                     <a
                                                         href="<?php echo get_permalink($post_id); ?>"><?php
@@ -1039,7 +1052,7 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                         <?php endif; ?>
                                     </div>
                                     <div class="content">
-                                        <p><?php echo get_the_date('', $post_id); ?></p>
+                                        <?php if (!empty($settings['show_meta']) && $settings['show_meta'] === 'yes') : ?><p><?php echo get_the_date('', $post_id); ?></p><?php endif; ?>
                                         <h3 class="title">
                                             <a
                                                 href="<?php echo get_permalink($post_id); ?>"><?php
@@ -1053,6 +1066,7 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                             echo $desc_words > 0 ? wp_trim_words(get_the_excerpt($post_id), $desc_words) : esc_html(get_the_excerpt($post_id));
                                             ?>
                                         </p>
+                                        <?php if (!empty($settings['show_meta']) && $settings['show_meta'] === 'yes') : ?>
                                         <ul class="news-bottom list-unstyled">
                                             <li>
                                                 <?php $author_id = $post->post_author; ?>
@@ -1064,6 +1078,7 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                                 <?php esc_html_e('comments', 'ftelements'); ?>
                                             </li>
                                         </ul>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                                 <?php
@@ -1081,7 +1096,7 @@ class FT_Blog_5_Widget extends \Elementor\Widget_Base
                                     ?>
                                     <li>
                                         <div class="content">
-                                            <p><?php echo get_the_date('', $post_id); ?></p>
+                                            <?php if (!empty($settings['show_meta']) && $settings['show_meta'] === 'yes') : ?><p><?php echo get_the_date('', $post_id); ?></p><?php endif; ?>
                                             <h3 class="news-title">
                                                 <a
                                                     href="<?php echo get_permalink($post_id); ?>"><?php

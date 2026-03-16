@@ -12,14 +12,10 @@ if( is_404() ){
     do_action( 'hfe_footer' );
 } ?>
 </div><!-- #page -->
-<?php 
-if(!empty($heartly_option['show_top_bottom'])){
-?>
- <!-- start top-to-bottom  -->
-<div id="top-to-bottom">
-    <i class="fa-solid fa-arrow-up n4-color fs-five"></i>
-</div>   
-<?php } ?>
+                </div><!-- #smooth-content -->
+            </div><!-- #smooth-wrapper -->
+
+
  <?php wp_footer(); ?>
 </body>
 </html> 
