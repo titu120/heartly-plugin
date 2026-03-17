@@ -346,11 +346,7 @@ final class TPelements_Elementor_Extension {
 		\Elementor\Plugin::instance()->widgets_manager->register( new \Themephi_Elementor_Copyright_Widget() );
 		}
 
-		//Cart
-        if( isset( $tpelements_addon_setting['tp_cart_setting'] ) == 'tpelement_cart' ){
-		require_once( __DIR__ . '/widgets/woocommerce/cart.php' );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Themephi_Product_Cart() );
-		}
+
 
 		// About Widgets
 		require_once( __DIR__ . '/widgets/about/about1.php' );

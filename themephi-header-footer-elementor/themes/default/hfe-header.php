@@ -62,9 +62,10 @@
 		} ?>
         </div>
     </header>
-    <?php get_template_part( 'inc/breadcrumbs' );  ?>
+
             <div id="smooth-wrapper">
                 <div id="smooth-content">
+                <?php get_template_part( 'inc/breadcrumbs' );  ?>
         <?php
             // Use correct page ID: on Blog (Posts page) get_the_ID() is 0, so use page_for_posts
             $page_id = get_the_ID();
